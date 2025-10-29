@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التفاهم العالمي - رؤية الإمارات للتواصل الحضاري</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* تنسيقات عامة */
+        :root {
+            --primary: #2E8B57;
+            --primary-dark: #1F6B41;
+            --secondary: #FF6B35;
+            --accent: #4CC9F0;
+            --gold: #D4AF37;
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            --gold-gradient: linear-gradient(135deg, var(--gold) 0%, #FFD700 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* تنسيقات الهيدر */
+        header {
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: white;
+            box-shadow: 0 0 20px rgba(76, 201, 240, 0.5);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 15px;
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        nav ul li a.active {
+            background: var(--gradient);
+            color: white;
+        }
+        
+        nav ul li a:not(.active):hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* تنسيقات المحتوى الرئيسي */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(26, 26, 46, 0.8), rgba(26, 26, 46, 0.9)), 
+                        url('https://images.unsplash.com/photo-1542744095-291d1f67b221?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            z-index: -1;
+        }
+        
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-1000px) rotate(720deg); }
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--accent);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+        
+        /* تنسيقات الأقسام */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 2.5rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 5px;
+            background: var(--gradient);
+            margin: 15px auto;
+            border-radius: 5px;
+        }
+        
+        /* تنسيقات البطاقات */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .card-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .card-content {
+            padding: 25px;
+        }
+        
+        .card h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        /* تنسيقات علامات التبويب */
+        .tabs-section {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .tabs-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .tabs-header {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            color: var(--light);
+            padding: 12px 25px;
+            margin: 0 10px 10px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        .tab-btn.active {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .tab-btn:not(.active):hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .qa-item {
+            margin-bottom: 25px;
+            border-radius: 15px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .qa-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .question::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .question:hover::before {
+            opacity: 1;
+        }
+        
+        .question h3 {
+            margin: 0;
+            font-size: 1.3rem;
+            color: var(--light);
+        }
+        
+        .question i {
+            transition: transform 0.3s ease;
+            color: var(--accent);
+        }
+        
+        .answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .answer-content {
+            padding: 0 20px 20px;
+        }
+        
+        .qa-item.active .answer {
+            max-height: 500px;
+        }
+        
+        .qa-item.active .question i {
+            transform: rotate(180deg);
+        }
+        
+        /* تنسيقات الإحصائيات */
+        .stats-section {
+            background: var(--gradient);
+            padding: 80px 0;
+            border-radius: 20px;
+            margin: 50px 0;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        /* تنسيقات القيم */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .value-item {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .value-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .value-item:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+            color: white;
+        }
+        
+        /* تنسيقات المبادرات */
+        .initiative-timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .initiative-timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 4px;
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            width: 45%;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .timeline-item:nth-child(odd) {
+            right: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 55%;
+        }
+        
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-content:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-5px);
+        }
+        
+        .timeline-content h3 {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: var(--gradient);
+            border-radius: 50%;
+        }
+        
+        .timeline-item:nth-child(odd)::before {
+            left: calc(100% + 30px);
+        }
+        
+        .timeline-item:nth-child(even)::before {
+            right: calc(100% + 30px);
+        }
+        
+        /* تنسيقات الفوتر */
+        footer {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        .footer-logo {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 20px;
+            color: white;
+        }
+        
+        /* تنسيقات الاستجابة للشاشات المختلفة */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 5px 0;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                right: 0 !important;
+                left: 0 !important;
+                margin-bottom: 30px;
+            }
+            
+            .initiative-timeline::before {
+                right: 20px;
+            }
+            
+            .timeline-item::before {
+                right: -38px !important;
+                left: auto !important;
+            }
+            
+            .tabs-header {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab-btn {
+                width: 100%;
+                max-width: 250px;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#intro" class="active">الرحلة</a></li>
+                        <li><a href="#importance">الأهمية</a></li>
+                        <li><a href="#explore">اكتشف</a></li>
+                        <li><a href="#stats">الإنجازات</a></li>
+                        <li><a href="#initiatives">المبادرات</a></li>
+                        <li><a href="#values">القيم</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم البطل -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="floating-elements" id="floatingElements"></div>
+        <div class="hero-content">
+            <h1>التفاهم العالمي: رؤية الإمارات الاستراتيجية</h1>
+            <p>بناء جسور التواصل بين الحضارات في عالم متعدد الثقافات</p>
+        </div>
+        <div class="scroll-indicator">
+            <span>اكتشف الرحلة</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- قسم المقدمة -->
+    <section id="intro">
+        <div class="container">
+            <h2 class="section-title">رؤية استراتيجية لعالم مترابط</h2>
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="card-content">
+                        <h3>السياق العالمي</h3>
+                        <p>في عصر العولمة والرقمنة، أصبح التفاهم بين الثقافات ضرورة استراتيجية للتعايش السلمي والتنمية المستدامة. الإمارات تدرك هذه الحقيقة وتعمل على ترسيخ مكانتها كجسر للتواصل الحضاري.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1551135049-36d4d4ccf5e9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="card-content">
+                        <h3>الرؤية الإماراتية</h3>
+                        <p>تتبنى الإمارات رؤية طموحة تجعل منها منصة عالمية للحوار بين الثقافات والأديان، مستفيدة من موقعها الجغرافي الاستراتيجي وتنوع مجتمعها الذي يضم أكثر من 200 جالية.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="card-content">
+                        <h3>الأبعاد الاستراتيجية</h3>
+                        <p>يمثل التفاهم العالمي ركيزة أساسية في رؤية الإمارات 2021 ومئوية الإمارات 2071، حيث تسعى لبناء اقتصاد معرفي ومركز عالمي للابتكار يقوم على التنوع الثقافي والتعايش الإنساني.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأهمية -->
+    <section id="importance">
+        <div class="container">
+            <h2 class="section-title">الأهمية الاستراتيجية للتفاهم العالمي</h2>
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-content">
+                        <h3><i class="fas fa-chart-line"></i> البعد الاقتصادي</h3>
+                        <p>يعزز التفاهم العالمي فرص الاستثمار والتجارة الدولية، ويدعم تنويع الاقتصاد، ويجذب الكفاءات العالمية، مما يسهم في تحقيق الرؤية الاقتصادية للإمارات.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h3><i class="fas fa-shield-alt"></i> البعد الأمني</h3>
+                        <p>يسهم التفاهم بين الثقافات في تعزيز الأمن والاستقرار الإقليمي والعالمي، ويحد من ظواهر التطرف والعنف، ويدعم جهود مكافحة الإرهاب.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h3><i class="fas fa-handshake"></i> البعد الدبلوماسي</h3>
+                        <p>يعزز التفاهم العالمي مكانة الإمارات كوسيط دولي في حل النزاعات، ويدعم جهودها الإنسانية، ويعزز شراكاتها الاستراتيجية مع دول العالم.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الاستكشاف -->
+    <section id="explore">
+        <div class="container">
+            <h2 class="section-title">الإطار الاستراتيجي للتفاهم العالمي</h2>
+            <div class="tabs-section">
+                <div class="tabs-container">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" data-tab="tab1">الرؤية الحكومية</button>
+                        <button class="tab-btn" data-tab="tab2">الأطر المؤسسية</button>
+                        <button class="tab-btn" data-tab="tab3">الشراكات العالمية</button>
+                    </div>
+                    
+                    <div class="tab-content active" id="tab1">
+                        <div class="qa-item active">
+                            <div class="question">
+                                <h3>كيف تترجم الإمارات رؤيتها للتفاهم العالمي إلى سياسات فعلية؟</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="answer">
+                                <div class="answer-content">
+                                    <p>تتبنى الإمارات منهجية متكاملة تشمل:</p>
+                                    <ul>
+                                        <li><strong>الاستراتيجيات الوطنية:</strong> إدماج مفاهيم التفاهم العالمي في الاستراتيجيات الوطنية للتعليم والثقافة والشباب</li>
+                                        <li><strong>التشريعات الداعمة:</strong> سن قوانين تجرم التمييز والعنصرية وتكرس مبادئ التسامح والتعايش</li>
+                                        <li><strong>المؤشرات القياسية:</strong> تطوير مؤشرات لقياس مستوى التفاهم العالمي وتتبع التقدم المحرز</li>
+                                        <li><strong>التمويل المستدام:</strong> تخصيص موازنات لدعم برامج ومبادرات التفاهم العالمي</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="tab2">
+                        <div class="qa-item">
+                            <div class="question">
+                                <h3>ما الأطر المؤسسية التي أنشأتها الإمارات لتعزيز التفاهم العالمي؟</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="answer">
+                                <div class="answer-content">
+                                    <p>أنشأت الإمارات منظومة مؤسسية متكاملة تشمل:</p>
+                                    <ul>
+                                        <li><strong>وزارة التسامح والتعايش:</strong> أول وزارة من نوعها في العالم متخصصة في تعزيز قيم التسامح</li>
+                                        <li><strong>اللجنة الوطنية للتسامح:</strong> تنسيق الجهود الوطنية في مجال تعزيز القيم الإنسانية</li>
+                                        <li><strong>مركز حوار الحضارات:</strong> منصة للبحث والحوار حول قضايا التعايش بين الثقافات</li>
+                                        <li><strong>المجالس المجتمعية:</strong> مجالس تمثل مختلف الجاليات وتعزز الاندماج الاجتماعي</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="tab3">
+                        <div class="qa-item">
+                            <div class="question">
+                                <h3>كيف تتعاون الإمارات مع المنظمات الدولية في هذا المجال؟</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="answer">
+                                <div class="answer-content">
+                                    <p>تتعاون الإمارات مع منظومة الأمم المتحدة والمنظمات الدولية من خلال:</p>
+                                    <ul>
+                                        <li><strong>اليونسكو:</strong> شراكات في مجال التعليم والثقافة وبرامج التبادل الطلابي</li>
+                                        <li><strong>التحالف الحضاري للأمم المتحدة:</strong> الإمارات عضو مؤسس وتدعم أنشطته حول العالم</li>
+                                        <li><strong>منظمة التعاون الإسلامي:</strong> تعزيز الحوار بين الأديان والثقافات</li>
+                                        <li><strong>المنتدى الاقتصادي العالمي:</strong> المشاركة في مبادرات القيادة العالمية والمواطنة المسؤولة</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الإحصائيات -->
+    <section id="stats">
+        <div class="container">
+            <h2 class="section-title">إنجازات ومؤشرات الأداء</h2>
+            <div class="stats-section">
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-number">200+</div>
+                        <div class="stat-label">جالية تعيش في تناغم</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">85%</div>
+                        <div class="stat-label">مؤشر التسامح المجتمعي</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">مؤتمر دولي استضافته</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">120</div>
+                        <div class="stat-label">جنسية في المدارس الحكومية</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المبادرات -->
+    <section id="initiatives">
+        <div class="container">
+            <h2 class="section-title">مبادرات رائدة في التفاهم العالمي</h2>
+            <div class="initiative-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>إعلان عام التسامح 2019</h3>
+                        <p>إطلاق حزمة من المبادرات والمشاريع لترسيخ قيم التسامح كممارسة مؤسسية ومجتمعية، وتكريس الإمارات عاصمة عالمية للتسامح.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>البرنامج الوطني للتسامح</h3>
+                        <p>يشمل سبعة محاور استراتيجية تهدف إلى تعزيز قيم التسامح في المجتمع، وترسيخ ثقافة الانفتاح على الآخر.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>وثيقة الأخوة الإنسانية 2019</h3>
+                        <p>توقيع وثيقة تاريخية بين فضيلة الإمام الأكبر أحمد الطيب وقداسة البابا فرنسيس، تحت رعاية الشيخ محمد بن زايد آل نهيان.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>إكسبو 2020 دبي</h3>
+                        <p>أكبر حدث دولي يجسد قيم التواصل الحضاري، بمشاركة 192 دولة، تحت شعار "تواصل العقول وصنع المستقبل".</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>متحف المستقبل</h3>
+                        <p>منصة عالمية للابتكار واستشراف المستقبل، تجمع الخبراء والمبتكرين من مختلف الثقافات لمواجهة التحديات العالمية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم القيم -->
+    <section id="values">
+        <div class="container">
+            <h2 class="section-title">القيم المؤسسة للتفاهم العالمي</h2>
+            <div class="values-grid">
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>التسامح</h3>
+                    <p>تقبل الآخرين بغض النظر عن اختلافاتهم الثقافية أو الدينية أو العرقية، والاحترام المتبادل بين جميع الأفراد.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>التعايش</h3>
+                    <p>القدرة على العيش والعمل معاً في سلام وتناغم رغم الاختلافات، والاستفادة من التنوع الثقافي.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>التعاون</h3>
+                    <p>العمل المشترك لتحقيق أهداف مشتركة، وتبادل المعرفة والخبرات بين الثقافات المختلفة.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>المواطنة العالمية</h3>
+                    <p>الوعي بالانتماء إلى مجتمع عالمي والمسؤولية تجاه قضاياه، والمشاركة في صنع مستقبل أفضل للبشرية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+                <p>رؤية الإمارات للتفاهم العالمي - نموذج يُحتذى به في التواصل الحضاري</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // إنشاء العناصر العائمة
+        const floatingContainer = document.getElementById('floatingElements');
+        for (let i = 0; i < 20; i++) {
+            const element = document.createElement('div');
+            element.classList.add('floating-element');
+            element.style.left = `${Math.random() * 100}%`;
+            element.style.animationDelay = `${Math.random() * 15}s`;
+            element.style.width = `${Math.random() * 30 + 10}px`;
+            element.style.height = element.style.width;
+            floatingContainer.appendChild(element);
+        }
+        
+        // تفعيل علامات التبويب
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // إزالة النشاط من جميع الأزرار والمحتويات
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // إضافة النشاط للزر والمحتوى المحدد
+                btn.classList.add('active');
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // تفعيل الأسئلة والأجوبة
+        document.querySelectorAll('.qa-item .question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+        
+        // تأثيرات الظهور عند التمرير
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.card, .value-item, .timeline-item').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // تحديث التنقل النشط عند التمرير
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('nav a');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
